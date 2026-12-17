@@ -1614,6 +1614,10 @@ static void usage(const char * prog) {
             "  --vae-chunk <N>         Latent frames per tile (default: %d)\n"
             "  --vae-overlap <N>       Overlap frames per side (default: %d)\n"
             "\n"
+            "Info:\n"
+            "  --version               Print the version and exit\n"
+            "  --list-devices          Print the compute devices (name, description) and exit\n"
+            "\n"
             "Server:\n"
             "  --host <addr>           Listen address (default: 127.0.0.1)\n"
             "  --port <N>              Listen port (default: 8080)\n"
@@ -1644,7 +1648,17 @@ int main(int argc, char ** argv) {
     }
 
     for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "--models") && i + 1 < argc) {
+        if (!strcmp(argv[i], "--version")) {
+            printf("acestep.cpp %s\n", ACE_VERSION);
+            return 0;
+        } else if (!strcmp(argv[i], "--list-devices")) {
+            backend_load();
+            for (size_t d = 0; d < ggml_backend_dev_count(); d++) {
+                ggml_backend_dev_t dev = ggml_backend_dev_get(d);
+                printf("%s\t%s\n", ggml_backend_dev_name(dev), ggml_backend_dev_description(dev));
+            }
+            return 0;
+        } else if (!strcmp(argv[i], "--models") && i + 1 < argc) {
             models_dir = argv[++i];
         } else if (!strcmp(argv[i], "--adapters") && i + 1 < argc) {
             adapters_dir = argv[++i];
