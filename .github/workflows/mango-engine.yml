@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  # The zips are named after the tag: acestep-dea01b4-r2-win-cuda-12.zip (the app's catalog looks for this name).
+  # The zips are named after the tag: acestep-dea01b4-r3-win-cuda-12.zip (the app's catalog looks for this name).
   NAME: ${{ github.ref_type == 'tag' && github.ref_name || 'acestep-test' }}
   VULKAN_VERSION: 1.4.357.0
   # The CUDA toolkit's own archives, as NVIDIA publishes them; each one is checked against the hash in the release's index.
@@ -40,7 +40,7 @@ jobs:
           $base = "https://developer.download.nvidia.com/compute/cuda/redist"
           $index = Invoke-RestMethod "$base/redistrib_${env:CUDA_VERSION}.json"
           New-Item -ItemType Directory -Force $toolkit, "$env:RUNNER_TEMP\cuda" | Out-Null
-          foreach ($name in "cuda_cudart", "cuda_nvcc", "cuda_nvrtc", "libcublas", "cuda_nvtx", "cuda_profiler_api", "visual_studio_integration", "cuda_cccl") {
+          foreach ($name in "cuda_cudart", "cuda_nvcc", "cuda_nvrtc", "libcublas", "cuda_nvml_dev", "cuda_nvtx", "cuda_profiler_api", "visual_studio_integration", "cuda_cccl") {
             $package = $index.$name."windows-x86_64"
             $zip = "$env:RUNNER_TEMP\cuda\$name.zip"
             curl.exe --fail --silent --show-error -L -o $zip "$base/$($package.relative_path)"
