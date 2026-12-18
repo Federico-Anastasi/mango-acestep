@@ -89,10 +89,10 @@ if ($Zip) {
     $big = @($files | Where-Object { $_.Length -ge 2GB })
     if ($big) { throw "$($big.Name -join ', ') over 2 GiB: build fewer CUDA architectures (-Archs)" }
     Remove-Item $Zip -ErrorAction SilentlyContinue
-    # tar.exe (bsdtar, part of Windows) streams the files into the zip: Compress-Archive fails on large ones
-    # ("Stream was too long").
-    # Called directly: through Invoke-Native the dash options reach tar mangled.
-    tar.exe -a -c -f $Zip -C $Out @($files.Name)
+    # Windows' own tar.exe (bsdtar) streams the files into the zip: Compress-Archive fails on large ones ("Stream was too
+    # long"). By its full name, because a GNU tar earlier in the PATH (Git's) does not write zips. Called directly:
+    # through Invoke-Native the dash options reach tar mangled.
+    & "$env:SystemRoot\System32\tar.exe" -a -c -f $Zip -C $Out @($files.Name)
     if ($LASTEXITCODE -ne 0) { throw "tar.exe exited with $LASTEXITCODE" }
     $hash = (Get-FileHash $Zip -Algorithm SHA256).Hash.ToLower()
     # no BOM and LF line ending, like `sha256sum`

@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  # The zips are named after the tag: acestep-dea01b4-r1-win-cuda-12.zip (the app's catalog looks for this name).
+  # The zips are named after the tag: acestep-dea01b4-r2-win-cuda-12.zip (the app's catalog looks for this name).
   NAME: ${{ github.ref_type == 'tag' && github.ref_name || 'acestep-test' }}
   VULKAN_VERSION: 1.4.357.0
   # The CUDA toolkit's own archives, as NVIDIA publishes them; each one is checked against the hash in the release's index.
@@ -21,7 +21,7 @@ env:
 jobs:
   build:
     name: ${{ matrix.variant }}
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 360
     strategy:
       fail-fast: false
